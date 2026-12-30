@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/*.py
+
+      - name: Check Shell syntax
+        run: sh -n scripts/*.sh
+
+      - name: Validate config.json
+        run: python -c "import json; json.load(open('config.json', encoding='utf-8'))"

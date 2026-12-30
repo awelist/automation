@@ -1,0 +1,13 @@
+{
+  "base_dir": "",
+  "exclude_repos": [
+    "awesome-lists-template",
+    "awesome-lists-badges",
+    "awesome"
+  ],
+  "mdsc_command": "mdsc",
+  "source_file": "src/README.mds",
+  "output_file": "README.md",
+  "default_commit_message": "chore: compile src/README.mds to README.md",
+  "artifacts_dir": "artifacts"
+}
